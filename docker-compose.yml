@@ -1,0 +1,10 @@
+services:
+  food-order:
+    build: .
+    container_name: food-order
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    user: root
+    restart: unless-stopped

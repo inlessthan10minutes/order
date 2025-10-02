@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering App</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4">
+        <div id="page-menu">
+            <h1 class="text-3xl font-bold mb-4">Menu</h1>
+            <div id="menu" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <h2 class="text-2xl font-semibold mt-8 mb-4">Cart</h2>
+            <div id="cart" class="mb-4"></div>
+            <button id="checkoutBtn" class="bg-blue-500 text-white px-4 py-2 rounded">Checkout</button>
+            <div id="checkout" class="mt-8"></div>
+        </div>
+
+        <div id="page-login" class="max-w-md mx-auto bg-white p-6 rounded shadow mt-12" style="display:none;">
+            <h2 class="text-2xl font-bold mb-4 text-center">Admin Login</h2>
+            <form id="loginForm" class="flex flex-col gap-4">
+                <input id="loginUser" class="border p-2 rounded" placeholder="Username" required>
+                <input id="loginPass" type="password" class="border p-2 rounded" placeholder="Password" required>
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Login</button>
+            </form>
+            <div id="loginMsg" class="text-red-600 mt-2 text-center"></div>
+        </div>
+
+        <div id="page-admin" style="display:none;">
+            <h2 class="text-2xl font-bold mb-4">Admin: Update Menu</h2>
+            <form id="adminForm" class="mb-4">
+                <textarea id="adminMenu" class="w-full h-24 p-2 border rounded mb-2" placeholder='[{"name": "Pizza", "price": 200}, {"name": "Burger", "price": 100}]'></textarea>
+                <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded">Update Menu</button>
+                <a href="/admin/orders/csv" target="_blank" class="ml-4 bg-gray-500 text-white px-2 py-1 rounded">Export Orders CSV</a>
+            </form>
+            <div id="adminMsg" class="text-green-600"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
